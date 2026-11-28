@@ -1,2 +1,0 @@
-- Privacy: add Gemini's retention/permitted-use terms and retention periods for device cache, server index, backups (waiting on verified figures)
-- Security, AI Transparency, Terms, About, Data Management text — waiting on user

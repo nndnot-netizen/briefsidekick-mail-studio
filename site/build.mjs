@@ -29,14 +29,14 @@ function html(path, page) {
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header shell">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true">B</span>Briefsight</a>
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="28" height="28">Briefsight</a>
     <nav class="nav" aria-label="Main navigation">
       <a href="/#features">Features</a>
       <a href="/privacy/">Privacy Policy</a>
       <a href="/google-data-use/">Google Data Use</a>
     </nav>
   </header>
-  <main id="main" class="shell${page.home ? '' : ' article'}">
+  <main id="main" class="${page.home ? 'home' : 'shell article'}">
     ${page.home ? '' : `<h1>${escape(page.title)}</h1>`}
     ${page.content}
   </main>

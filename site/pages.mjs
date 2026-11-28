@@ -1,4 +1,5 @@
 import { site } from './config.mjs';
+import { home } from './home.mjs';
 
 export const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -47,43 +48,7 @@ export const pages = {
     title: 'Briefsight — Your inbox. In perspective.',
     description: 'Briefsight is a mobile app for reviewing Gmail, following email conversations, and preparing drafts with read-only Gmail access.',
     home: true,
-    content: `
-      <section class="hero">
-        <div>
-          <p class="eyebrow">A mobile app for Gmail</p>
-          <h1>Your inbox. <span>In perspective.</span></h1>
-          <p class="lead">Find the emails that need your attention, follow conversations by person, and prepare replies to review yourself.</p>
-          <div class="actions">
-            <a class="button" href="#features">See how it works</a>
-            <a href="/privacy/">Privacy Policy</a>
-          </div>
-        </div>
-        <figure class="device">
-          <div class="screen">
-            <p class="eyebrow">Generate</p>
-            <h2>Your briefing</h2>
-            <ul>
-              <li><strong>Sign the studio agreement</strong><small>Due Friday</small></li>
-              <li><strong>Review the Q3 deck</strong><small>Reply to Maya before Tuesday</small></li>
-              <li><strong>Flight time changed</strong><small>New departure at 9:40 a.m.</small></li>
-            </ul>
-          </div>
-          <figcaption>Illustrative briefing with sample email.</figcaption>
-        </figure>
-      </section>
-      <section id="features" aria-labelledby="features-heading">
-        <h2 id="features-heading">From inbox to next action</h2>
-        <div class="features">
-          <article class="feature"><h3>Generate</h3><p>Review email updates and deadlines in a briefing you request.</p></article>
-          <article class="feature"><h3>Inbox and Chat</h3><p>Open Gmail messages and attachments, search your synced mail, and follow correspondence grouped by person.</p></article>
-          <article class="feature"><h3>Write</h3><p>Prepare a draft, get a thread summary, or draft a reply using the email you choose as context.</p></article>
-        </div>
-      </section>
-      <section class="band">
-        <h2>Read-only Gmail access</h2>
-        <p>Briefsight reads the Gmail data needed for these features after you connect your account. Briefsight does not change your Gmail messages or send mail on your behalf. Learn how the app handles your data and how to revoke access.</p>
-        <div class="actions"><a href="/google-data-use/">Google Data Use</a><a href="/data-management/">Manage your data</a></div>
-      </section>`,
+    content: home,
   },
   '/privacy/': {
     title: 'Privacy Policy',
