@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PRIVACY_PATH, SITE_ORIGIN } from "@/lib/site-policy";
 import { Nav, Footer } from "@/components/site/Chrome";
 import { WaitlistForm } from "@/components/site/Waitlist";
 import { StoreBadges } from "@/components/site/StoreBadges";
@@ -7,6 +8,7 @@ import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: new URL("/", SITE_ORIGIN).href }],
     meta: [
       { title: "Briefsight — Your inbox. In perspective." },
       { name: "description", content: "Understand what matters, turn emails into conversations, and spend less time managing your inbox." },
@@ -96,14 +98,14 @@ function Index() {
       </section>
 
       <Feature n="03" eyebrow="Inbox" title="Everything in its place." body="A clean, synchronised inbox with clear hierarchy. Filter by what needs action, or what you're waiting on." points={["Fast search across your mail", "Focused filters", "Stays in sync with Gmail"]} phone={<Phone title="Inbox"><InboxScreen /></Phone>} />
-      <Feature flip n="04" eyebrow="Write" title="Find the right words, faster." body="Describe what you want to say, reply in context, or summarize a long thread. Every draft stays yours to edit — nothing is sent without you." points={["Describe — turn a note into an email", "Reply — contextual responses", "Summarize — long threads, in brief"]} phone={<Phone title="Write"><WriteScreen /></Phone>} />
+      <Feature flip n="04" eyebrow="Write" title="Find the right words, faster." body="Describe what you want to say, reply in context, or summarize a long thread. Every draft stays yours to review and edit." points={["Describe — turn a note into an email", "Reply — contextual responses", "Summarize — long threads, in brief"]} phone={<Phone title="Write"><WriteScreen /></Phone>} />
 
       <section id="privacy" className="border-t border-border bg-card">
         <div className="mx-auto max-w-6xl px-6 py-28">
           <Eyebrow>Privacy & control</Eyebrow>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Your email. Your control.</h2>
           <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {[["Read-only Gmail access", "Briefsight requests read-only access to your Gmail account."], ["Privacy-conscious handling", "We aim to process only what's needed to provide each feature."], ["You decide on AI", "Cloud AI processing is under your control in the app."]].map(([t, d]) => (
+            {[["Read-only Gmail access", "Briefsight requests read-only access to your Gmail account."], ["Privacy-conscious handling", "We aim to process only what's needed to provide each feature."], ["Gmail verification build", "Cloud AI processing of real Gmail content is disabled in this build."]].map(([t, d]) => (
               <div key={t} className="border-t border-foreground pt-5">
                 <h3 className="font-semibold">{t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{d}</p>
@@ -111,7 +113,7 @@ function Index() {
             ))}
           </div>
           <div className="mt-12 flex gap-6 text-sm font-medium">
-            <Link to="/privacy" className="text-primary hover:underline">Privacy Policy →</Link>
+            <a href={PRIVACY_PATH} className="text-primary hover:underline">Privacy Policy →</a>
             <Link to="/google-data-use" className="text-primary hover:underline">Google Data Use →</Link>
           </div>
           <div className="mt-20 flex flex-wrap items-center gap-3 border-t border-border pt-8 text-sm">
@@ -127,7 +129,7 @@ function Index() {
         <h2 className="mx-auto max-w-3xl text-5xl font-semibold leading-[1] tracking-[-0.04em] md:text-7xl">A little more clarity in every day.</h2>
         <p className="mt-6 text-lg text-muted-foreground">Briefsight: AI Email Messenger is coming soon.</p>
         <div className="mt-9"><WaitlistForm dark /></div>
-        <p className="mt-6 text-sm text-muted-foreground">Questions? <a href="mailto:dev@briefsight.app" className="text-primary hover:underline">dev@briefsight.app</a></p>
+        <p className="mt-6 text-sm text-muted-foreground">Questions? <a href="/support" className="text-primary hover:underline">Contact support</a></p>
       </section>
 
       <Footer />

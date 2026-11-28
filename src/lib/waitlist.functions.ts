@@ -7,7 +7,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("waitlist_signups").insert({ email: data.email });
     if (error && error.code !== "23505") {
-      console.error("waitlist insert failed", error.message);
+      console.error("waitlist insert failed", error.code);
       return { ok: false as const };
     }
     return { ok: true as const };
