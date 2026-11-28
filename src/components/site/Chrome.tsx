@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import mark from "@/assets/briefsight-mark.png.asset.json";
+import { PRIVACY_PATH } from "@/lib/site-policy";
 
 export function Logo() {
   return (
@@ -17,7 +18,7 @@ export function Nav() {
         <Logo />
         <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
           <a href="/#features" className="transition-colors hover:text-foreground">Features</a>
-          <a href="/#privacy" className="transition-colors hover:text-foreground">Privacy</a>
+          <a href={PRIVACY_PATH} className="transition-colors hover:text-foreground">Privacy</a>
           <Link to="/security" className="transition-colors hover:text-foreground">Security</Link>
         </div>
         <a href="/#waitlist" className="rounded-full bg-navy px-4 py-2 text-sm font-medium text-navy-foreground transition-opacity hover:opacity-90">
@@ -26,7 +27,7 @@ export function Nav() {
       </nav>
       <div className="mx-auto mt-2 flex w-fit items-center gap-6 rounded-full border border-border/70 bg-background/75 px-5 py-1.5 text-[13px] text-muted-foreground shadow-sm backdrop-blur-xl md:hidden">
         <a href="/#features" className="hover:text-foreground">Features</a>
-        <a href="/#privacy" className="hover:text-foreground">Privacy</a>
+        <a href={PRIVACY_PATH} className="hover:text-foreground">Privacy</a>
         <Link to="/security" className="hover:text-foreground">Security</Link>
       </div>
     </header>
@@ -35,7 +36,7 @@ export function Nav() {
 
 const cols: { title: string; links: { label: string; to: string }[] }[] = [
   { title: "Product", links: [{ label: "Features", to: "/#features" }, { label: "Security", to: "/security" }, { label: "AI Transparency", to: "/ai-transparency" }] },
-  { title: "Privacy", links: [{ label: "Privacy Policy", to: "/privacy" }, { label: "Google Data Use", to: "/google-data-use" }, { label: "Data Management", to: "/data-management" }, { label: "Delete Account", to: "/delete-account" }] },
+  { title: "Privacy", links: [{ label: "Privacy Policy", to: PRIVACY_PATH }, { label: "Google Data Use", to: "/google-data-use" }, { label: "Data Management", to: "/data-management" }, { label: "Delete Account", to: "/delete-account" }] },
   { title: "Company", links: [{ label: "About", to: "/about" }, { label: "Terms of Service", to: "/terms" }, { label: "Support", to: "/support" }, { label: "Contact", to: "/support" }] },
 ];
 

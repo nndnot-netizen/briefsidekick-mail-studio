@@ -2,18 +2,25 @@ import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { joinWaitlist } from "@/lib/waitlist.functions";
+import { PRIVACY_PATH } from "@/lib/site-policy";
 
 export function WaitlistForm({ dark }: { dark?: boolean }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const join = useServerFn(joinWaitlist);
-  const m = useMutation({ mutationFn: join });
+  const m = useMutation({
+    mutationFn: join,
+    onSuccess: (result) => {
+      if (!result.ok) setError("Something went wrong. Please try again.");
+    },
+    onError: () => setError("Something went wrong. Please try again."),
+  });
 
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Please enter a valid email address.");
     setError("");
-    m.mutate({ data: { email } }, { onSuccess: (r) => { if (!r.ok) setError("Something went wrong. Please try again."); } });
+    m.mutate({ data: { email } });
   }
 
   if (m.data?.ok) {
@@ -29,7 +36,8 @@ export function WaitlistForm({ dark }: { dark?: boolean }) {
           {m.isPending ? "Joining…" : "Join the waitlist"}
         </button>
       </div>
-      {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
+      <p className="mt-3 text-xs text-muted-foreground">We use your email for launch updates. <a href={`${PRIVACY_PATH}#website-waitlist`} className="underline underline-offset-2">Privacy Policy</a></p>
+      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
     </form>
   );
 }

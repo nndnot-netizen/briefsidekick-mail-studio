@@ -1,13 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage } from "@/components/site/DocPage";
+import { policyLink } from "@/components/site/PolicyDetails";
+import { PRIVACY_PATH, supportEmail } from "@/lib/site-policy";
 
-const d = "Help with Briefsight, and how to reach us.";
+const description = "Help with your Briefsight account and Gmail connection.";
+
 export const Route = createFileRoute("/support")({
-  head: () => ({ meta: [{ title: "Support — Briefsight" }, { name: "description", content: d }, { property: "og:title", content: "Support — Briefsight" }, { property: "og:description", content: d }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Support — Briefsight" }, { name: "description", content: description }, { property: "og:title", content: "Support — Briefsight" }, { property: "og:description", content: description }] }),
   component: () => (
-    <DocPage final eyebrow="Help" title="Support" intro={d}>
-      <p>For questions, feedback or help with your account, email us at <a href="mailto:dev@briefsight.app" className="text-primary hover:underline">dev@briefsight.app</a>.</p>
-      <p>To delete your account or data, see <a href="/delete-account" className="text-primary hover:underline">Delete your account</a>.</p>
+    <DocPage final eyebrow="Help" title="Support" intro={description}>
+      {supportEmail ? (
+        <p>For help with Briefsight, email <a className={policyLink} href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>
+      ) : (
+        <p>Support contact details are pending confirmation.</p>
+      )}
+      <ul className="list-disc space-y-2 pl-5">
+        <li><a className={policyLink} href="/data-management">Revoke Gmail access and manage alerts</a></li>
+        <li><a className={policyLink} href="/delete-account">Request data or account deletion</a></li>
+        <li><a className={policyLink} href={PRIVACY_PATH}>Read the Privacy Policy</a></li>
+      </ul>
     </DocPage>
   ),
 });
