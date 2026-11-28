@@ -101,13 +101,13 @@ export const pages = {
       </ul>
       <h2>Where information is processed and stored</h2>
       <ul>
-        <li><strong>Your device.</strong> Briefsight uses encrypted local storage for mailbox snapshots, indexed mail, and local drafts. Opening or sharing an attachment can create a temporary app cache file. A copy shared into another app is controlled by the receiving app.</li>
-        <li><strong>Google Cloud and Supabase.</strong> The Cloud Run gateway connects to Gmail and processes requests. Supabase stores Briefsight account and connected mailbox records, encrypted Gmail refresh credentials, sync or watch state, and an index of message metadata and conversation relationships. The index is used for sync, Inbox, and Chat. Full email bodies and attachment files are retrieved through the gateway when needed and are not part of the persistent mailbox index.</li>
+        <li><strong>Your device.</strong> Briefsight uses encrypted SQLite on your device for mailbox snapshots, indexed mail, and local drafts. Opening or sharing an attachment can create a temporary app cache file. A copy shared into another app is controlled by the receiving app.</li>
+        <li><strong>Google Cloud and Supabase.</strong> The Cloud Run gateway connects to Gmail and processes requests. Supabase stores Briefsight account and connected mailbox records, encrypted Gmail refresh credentials, sync and watch state, optional notification registrations, and an index of message metadata and conversation relationships. The index is used for sync, Inbox, and Chat. Full email bodies and attachment files are retrieved through the gateway when needed and are not part of the persistent mailbox index.</li>
         <li><strong>Notification delivery.</strong> Google Cloud Pub/Sub routes mailbox change events. When Android notifications are enabled, Expo Push and Firebase Cloud Messaging receive the push token, generic alert text, and mailbox and message identifiers used to route the tap. The alert omits the subject and body.</li>
         <li><strong>Operations and support.</strong> Hosting services may process IP addresses and request details for service delivery and security. If you contact support, we receive the contact information and details you choose to send.</li>
       </ul>
       <h2>Cloud AI</h2>
-      <p>The Gmail verification build covered by this policy has real-email cloud AI disabled. Your Gmail content is not sent to a cloud AI model in this build. The Cloud Run gateway still processes Gmail data to operate your mailbox features.</p>
+      <p>In the Gmail verification build described here, cloud AI processing of real Gmail content is disabled. The Cloud Run gateway processes Gmail data to operate your mailbox features.</p>
       <h2>Retention and deletion</h2>
       <p>Mailbox credentials and the server index support your connection and sync. Revoking Google access stops future retrieval. To remove data already held by Briefsight, use the steps on our <a href="/data-management/">Data Management</a> page.</p>
       ${retention ? `<ul>${retention}</ul>` : ''}
@@ -163,7 +163,7 @@ export const pages = {
     title: 'AI Transparency',
     description: 'How the Gmail verification build handles briefings, summaries, and drafts.',
     content: `
-      <p>The Gmail verification build has cloud AI processing of real Gmail content disabled. It can use on-device processing for features such as briefings and drafts. Synthetic test examples use sample data supplied for testing.</p>
+      <p>In the Gmail verification build described here, cloud AI processing of real Gmail content is disabled. The app can use on-device processing for features such as briefings and drafts. Development tests on Gemini Free use only synthetic examples.</p>
       <p>Review summaries and drafts against the source email before acting. Drafts are yours to review and edit. Briefsight does not send them through Gmail.</p>
       <p>See <a href="/google-data-use/">Google Data Use</a> for how the app reads and stores Gmail data.</p>`,
   },
