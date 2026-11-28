@@ -1,0 +1,11 @@
+{
+  "name": "briefsight-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs",
+    "preview": "python3 -m http.server 4173 --directory dist"
+  },
+  "engines": { "node": ">=20" }
+}
