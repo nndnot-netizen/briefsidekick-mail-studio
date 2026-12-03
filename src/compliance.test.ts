@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 import { describe, expect, it } from "vitest";
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const routes = ["privacy", "terms", "google-data-use", "about", "ai-transparency", "data-management", "delete-account", "security", "support"];
