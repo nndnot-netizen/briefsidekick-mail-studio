@@ -54,7 +54,7 @@ export function StoreBadges() {
           label="Briefsight on Google Play — coming soon"
         />
       </div>
-      <p className="text-xs text-muted-foreground">Coming soon for iPhone and Android</p>
+      <p className="text-xs text-muted-foreground">Android first · iPhone planned</p>
     </div>
   );
 }
