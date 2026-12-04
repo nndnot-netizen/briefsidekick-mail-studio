@@ -57,6 +57,7 @@ function Index() {
           <div className="absolute left-1/2 top-14 hidden -translate-x-[8%] rotate-3 sm:block"><Phone title="Chat"><ChatScreen /></Phone></div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-linear-to-t from-background to-transparent" />
         </div>
+        <p className="mt-3 text-xs text-muted-foreground">Illustrative app previews</p>
         <div className="mt-6"><StoreBadges /></div>
       </section>
 

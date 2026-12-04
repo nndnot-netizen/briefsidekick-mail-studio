@@ -1,10 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import mark from "@/assets/briefsight-mark.png.asset.json";
 
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="Briefsight home">
-      <img src={mark.url} alt="" width={24} height={26} className="h-6 w-auto" />
+      <img src="/favicon.png" alt="" width={24} height={24} className="h-6 w-6 rounded-sm" />
       <span className="text-[15px] font-semibold tracking-tight">Briefsight</span>
     </Link>
   );
