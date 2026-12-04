@@ -19,3 +19,6 @@ https://developers.google.com/identity/protocols/oauth2/production-readiness/res
 https://developers.google.com/terms/api-services-user-data-policy
 https://developers.google.com/workspace/workspace-api-user-data-developer-policy
 https://support.google.com/cloud/answer/13464321
+
+## Development candidate 1.0.48
+The mobile PR 47 candidate now implements the narrowly scoped UNREAD mutation and optional on-device draft generation. Policy routes distinguish earlier read-only builds from this unreleased candidate. No physical acceptance, Google restricted-scope approval, logo replacement or live deployment is claimed by this source update. Before verification submission, validate the actual APK, replace the shared public/favicon.png with the operator's exact approved logo, deploy the synchronized fork, review traffic, and verify the active OAuth clients. Keep all existing waitlist and support settings unchanged.

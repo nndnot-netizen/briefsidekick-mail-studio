@@ -35,14 +35,14 @@ describe("independent hosting", () => {
     expect(home).not.toContain("Coming soon");
     expect(home).not.toContain("/badges/");
   });
-  it("discloses the planned restricted scope without claiming it has shipped", () => {
+  it("discloses the development restricted scope without claiming it has shipped", () => {
     for (const route of ["privacy", "google-data-use"]) {
       const source = read(`./routes/${route}.tsx`);
       expect(source).toContain("https://www.googleapis.com/auth/gmail.modify");
       expect(source).toContain("UNREAD");
       expect(source).toContain("read-only");
     }
-    expect(read("./routes/google-data-use.tsx")).toContain("not yet implemented");
+    expect(read("./routes/google-data-use.tsx")).toContain("not yet released to the public");
     expect(read("./routes/ai-transparency.tsx")).toContain("not a production email-generation engine");
     expect(read("./routes/index.tsx")).toContain("All and Unread filters");
     expect(read("./routes/index.tsx")).not.toContain("what you're waiting on");
