@@ -25,3 +25,25 @@ describe("public verification disclosures", () => {
     expect(read("./routes/google-data-use.tsx")).toContain("gmail.readonly");
   });
 });
+
+describe("independent hosting", () => {
+  it("uses the existing local brand icon and honest prelaunch links", () => {
+    expect(read("./components/site/Chrome.tsx")).toContain('src="/favicon.png"');
+    expect(read("./components/site/Chrome.tsx")).not.toContain(".asset.json");
+    expect(read("./components/site/StoreBadges.tsx")).not.toContain(".asset.json");
+    expect(read("./components/site/StoreBadges.tsx")).toContain("Coming soon");
+    expect(read("./components/site/StoreBadges.tsx")).toContain("Planned");
+  });
+  it("keeps the public waitlist independent of browser authentication", () => {
+    expect(read("./start.ts")).not.toContain("attachSupabaseAuth");
+    expect(read("./start.ts")).toContain("csrfMiddleware");
+    expect(read("./lib/waitlist.functions.ts")).toContain("client.server");
+    expect(read("./lib/waitlist.functions.ts")).not.toContain("error.message");
+    expect(read("./components/site/Waitlist.tsx")).toContain("onError");
+  });
+  it("sets basic security headers for dynamic responses", () => {
+    expect(read("./server.ts")).toContain("X-Content-Type-Options");
+    expect(read("./server.ts")).toContain("Referrer-Policy");
+    expect(read("./server.ts")).toContain("X-Frame-Options");
+  });
+});

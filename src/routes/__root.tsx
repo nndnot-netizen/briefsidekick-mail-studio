@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Briefsight — Your inbox, in perspective" },
       { property: "og:description", content: "Briefsight is an intelligent email app: briefings, a clean inbox, messenger-style conversations and assisted writing." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
 
     ],
     links: [
