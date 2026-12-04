@@ -13,6 +13,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Briefsight — Your inbox. In perspective." },
       { property: "og:description", content: "Understand what matters, turn emails into conversations, and spend less time managing your inbox." },
     ],
+    links: [{ rel: "canonical", href: "https://briefsight.app/" }],
   }),
   component: Index,
 });
@@ -48,7 +49,7 @@ function Index() {
           Your inbox.<br /><span className="text-muted-foreground">In perspective.</span>
         </h1>
         <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-          Understand what matters, turn emails into conversations, and spend less time managing your inbox.
+          Briefsight is a mobile email assistant for Gmail. Understand what matters, turn emails into conversations, and spend less time managing your inbox.
         </p>
         <div id="waitlist" className="mt-8 scroll-mt-32"><WaitlistForm /></div>
         <div className="relative mx-auto mt-12 flex h-[520px] max-w-3xl justify-center overflow-hidden md:h-[600px]">
@@ -96,24 +97,27 @@ function Index() {
       </section>
 
       <Feature n="03" eyebrow="Inbox" title="Everything in its place." body="A clean, synchronised inbox with clear hierarchy. Filter by what needs action, or what you're waiting on." points={["Fast search across your mail", "Focused filters", "Stays in sync with Gmail"]} phone={<Phone title="Inbox"><InboxScreen /></Phone>} />
-      <Feature flip n="04" eyebrow="Write" title="Find the right words, faster." body="Describe what you want to say, reply in context, or summarize a long thread. Every draft stays yours to edit — nothing is sent without you." points={["Describe — turn a note into an email", "Reply — contextual responses", "Summarize — long threads, in brief"]} phone={<Phone title="Write"><WriteScreen /></Phone>} />
+      <Feature flip n="04" eyebrow="Write" title="Find the right words, faster." body="Describe what you want to say, reply in context, or summarize a long thread. Every draft stays yours to edit — the current app does not send email." points={["Describe — turn a note into an email", "Reply — contextual responses", "Summarize — long threads, in brief"]} phone={<Phone title="Write"><WriteScreen /></Phone>} />
 
       <section id="privacy" className="border-t border-border bg-card">
         <div className="mx-auto max-w-6xl px-6 py-28">
           <Eyebrow>Privacy & control</Eyebrow>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Your email. Your control.</h2>
           <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {[["Read-only Gmail access", "Briefsight requests read-only access to your Gmail account."], ["Privacy-conscious handling", "We aim to process only what's needed to provide each feature."], ["You decide on AI", "Cloud AI processing is under your control in the app."]].map(([t, d]) => (
+            {[["Direct Gmail access", "The current Android integration requests read-only access to the Gmail account you choose."], ["Encrypted local storage", "Mailbox data is stored on your device in the V4 app."], ["On-device intelligence", "Supported local models and rules process your email without remote AI inference."]].map(([t, d]) => (
               <div key={t} className="border-t border-foreground pt-5">
                 <h3 className="font-semibold">{t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{d}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 flex gap-6 text-sm font-medium">
+          <div className="mt-12 flex flex-wrap gap-6 text-sm font-medium">
             <Link to="/privacy" className="text-primary hover:underline">Privacy Policy →</Link>
             <Link to="/google-data-use" className="text-primary hover:underline">Google Data Use →</Link>
+            <Link to="/terms" className="text-primary hover:underline">Terms of Service →</Link>
+            <Link to="/support" className="text-primary hover:underline">Support →</Link>
           </div>
+          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">Briefsight’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-primary hover:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
           <div className="mt-20 flex flex-wrap items-center gap-3 border-t border-border pt-8 text-sm">
             <span className="mr-3 text-muted-foreground">Providers</span>
             <span className="rounded-full bg-navy px-3.5 py-1.5 text-navy-foreground">Gmail first</span>
@@ -125,7 +129,7 @@ function Index() {
 
       <section id="availability" className="mx-auto max-w-6xl px-6 py-32 text-center">
         <h2 className="mx-auto max-w-3xl text-5xl font-semibold leading-[1] tracking-[-0.04em] md:text-7xl">A little more clarity in every day.</h2>
-        <p className="mt-6 text-lg text-muted-foreground">Briefsight: AI Email Messenger is coming soon.</p>
+        <p className="mt-6 text-lg text-muted-foreground">Briefsight: AI Email Messenger is in development. Gmail on Android is our first integration.</p>
         <div className="mt-9"><WaitlistForm dark /></div>
         <p className="mt-6 text-sm text-muted-foreground">Questions? <a href="mailto:dev@briefsight.app" className="text-primary hover:underline">dev@briefsight.app</a></p>
       </section>

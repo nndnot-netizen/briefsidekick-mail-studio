@@ -13,7 +13,7 @@ export function WaitlistForm({ dark }: { dark?: boolean }) {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Please enter a valid email address.");
     setError("");
-    m.mutate({ data: { email } }, { onSuccess: (r) => { if (!r.ok) setError("Something went wrong. Please try again."); } });
+    m.mutate({ data: { email } }, { onSuccess: (r) => { if (!r.ok) setError("Something went wrong. Please try again."); }, onError: () => setError("Something went wrong. Please try again.") });
   }
 
   if (m.data?.ok) {
@@ -29,7 +29,8 @@ export function WaitlistForm({ dark }: { dark?: boolean }) {
           {m.isPending ? "Joining…" : "Join the waitlist"}
         </button>
       </div>
-      {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">We use your submitted email to notify you about availability. No Gmail connection is required. See our <a href="/privacy" className="text-primary underline">Privacy Policy</a>.</p>
+      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
     </form>
   );
 }
