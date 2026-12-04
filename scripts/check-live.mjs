@@ -13,7 +13,7 @@ const routes = {
   "/security": ["Security"],
   "/data-management": ["Data Management"],
   "/delete-account": ["Delete your account"],
-  "/support": ["Support", "dev@briefsight.app"],
+  "/support": ["Support", "support@briefsight.app"],
   "/robots.txt": ["Sitemap:"],
   "/sitemap.xml": ["https://briefsight.app/privacy"],
   "/favicon.png": [],

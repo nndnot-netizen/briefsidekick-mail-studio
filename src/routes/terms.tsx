@@ -19,7 +19,7 @@ export const Route = createFileRoute("/terms")({
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Rights and liability</h2>
       <p>Briefsight's software and branding are protected by applicable intellectual property law. To the extent permitted by law, the service is provided as available, without implied warranties; nothing in these terms excludes rights or liability that cannot lawfully be excluded.</p>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Privacy and contact</h2>
-      <p>The <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> explains information handling. For questions about these terms or the service, contact <a href="mailto:dev@briefsight.app?subject=Terms%20enquiry" className="text-primary hover:underline">dev@briefsight.app</a>. Material changes will be communicated as required by applicable law.</p>
+      <p>The <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> explains information handling. For questions about these terms or the service, contact <a href="mailto:support@briefsight.app?subject=Terms%20enquiry" className="text-primary hover:underline">support@briefsight.app</a>. Material changes will be communicated as required by applicable law.</p>
     </DocPage>
   ),
 });

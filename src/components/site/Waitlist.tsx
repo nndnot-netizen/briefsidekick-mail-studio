@@ -31,7 +31,7 @@ export function WaitlistForm({ dark }: { dark?: boolean }) {
         </button>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">We use your submitted email to notify you about availability. No Gmail connection is required. See our <a href="/privacy" className="text-primary underline">Privacy Policy</a>.</p>
-      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error} You can also <a href="mailto:dev@briefsight.app?subject=Briefsight%20waitlist" className="underline">contact us</a>.</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error} You can also <a href="mailto:support@briefsight.app?subject=Briefsight%20waitlist" className="underline">contact us</a>.</p>}
     </form>
   );
 }

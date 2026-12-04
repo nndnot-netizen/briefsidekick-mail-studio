@@ -16,7 +16,7 @@ export const Route = createFileRoute("/security")({
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Website and data boundaries</h2>
       <p>The Cloudflare-hosted website and optional Supabase waitlist are separate from the mobile mailbox store. The website does not connect to Gmail or receive OAuth tokens or mailbox contents. Waitlist submissions use a server-side function with private credentials. No claim of an external security certification or completed Google assessment is made.</p>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Responsible disclosure</h2>
-      <p>No software is guaranteed secure. If you discover a security issue, contact <a href="mailto:dev@briefsight.app?subject=Security%20report" className="text-primary hover:underline">dev@briefsight.app</a> with a description and non-sensitive reproduction steps. Do not include real mail contents, passwords or OAuth tokens. See our <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> and <a href="/data-management" className="text-primary hover:underline">Data Management</a> pages.</p>
+      <p>No software is guaranteed secure. If you discover a security issue, contact <a href="mailto:support@briefsight.app?subject=Security%20report" className="text-primary hover:underline">support@briefsight.app</a> with a description and non-sensitive reproduction steps. Do not include real mail contents, passwords or OAuth tokens. See our <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> and <a href="/data-management" className="text-primary hover:underline">Data Management</a> pages.</p>
     </DocPage>
   ),
 });

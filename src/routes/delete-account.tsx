@@ -14,7 +14,7 @@ export const Route = createFileRoute("/delete-account")({
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Revoke Google access</h2>
       <p>Open <a href="https://myaccount.google.com/connections" className="text-primary hover:underline">Google Account connections</a>, select Briefsight and remove access. Revocation stops future authorized retrieval and any authorized read-status changes but does not itself delete local data. Use the in-app removal flow as well.</p>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Request deletion of other data</h2>
-      <p>If you joined the website waitlist, contacted support or used an earlier hosted pilot, you can request deletion of associated information by emailing <a href="mailto:dev@briefsight.app?subject=Delete%20my%20Briefsight%20data" className="text-primary hover:underline">dev@briefsight.app</a>. Include the email address used and the category of data to remove. We may verify your identity before acting. Do not send credentials or mailbox contents. We will delete data under our control that is no longer required and explain any lawful retention exceptions.</p>
+      <p>If you joined the website waitlist, contacted support or used an earlier hosted pilot, you can request deletion of associated information by emailing <a href="mailto:support@briefsight.app?subject=Delete%20my%20Briefsight%20data" className="text-primary hover:underline">support@briefsight.app</a>. Include the email address used and the category of data to remove. We may verify your identity before acting. Do not send credentials or mailbox contents. We will delete data under our control that is no longer required and explain any lawful retention exceptions.</p>
     </DocPage>
   ),
 });

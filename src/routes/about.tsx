@@ -14,7 +14,7 @@ export const Route = createFileRoute("/about")({
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Availability</h2>
       <p>Gmail on Android is our first integration. iOS, Outlook and iCloud are planned and not yet offered as completed integrations. The app is in development. The website is a public product information and waitlist site.</p>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Get in touch</h2>
-      <p>Contact <a href="mailto:dev@briefsight.app?subject=Briefsight%20enquiry" className="text-primary hover:underline">dev@briefsight.app</a> or visit <a href="/support" className="text-primary hover:underline">Support</a>. Read our <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> and <a href="/google-data-use" className="text-primary hover:underline">Google Data Use</a> disclosures.</p>
+      <p>Contact <a href="mailto:support@briefsight.app?subject=Briefsight%20enquiry" className="text-primary hover:underline">support@briefsight.app</a> or visit <a href="/support" className="text-primary hover:underline">Support</a>. Read our <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a> and <a href="/google-data-use" className="text-primary hover:underline">Google Data Use</a> disclosures.</p>
     </DocPage>
   ),
 });

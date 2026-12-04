@@ -130,7 +130,7 @@ function Index() {
         <h2 className="mx-auto max-w-3xl text-5xl font-semibold leading-[1] tracking-[-0.04em] md:text-7xl">A little more clarity in every day.</h2>
         <p className="mt-6 text-lg text-muted-foreground">Gmail on Android is our first integration.</p>
         <div className="mt-9"><WaitlistForm dark /></div>
-        <p className="mt-6 text-sm text-muted-foreground">Questions? <a href="mailto:dev@briefsight.app" className="text-primary hover:underline">dev@briefsight.app</a></p>
+        <p className="mt-6 text-sm text-muted-foreground">Questions? <a href="mailto:support@briefsight.app" className="text-primary hover:underline">support@briefsight.app</a></p>
       </section>
 
       </main>
