@@ -27,12 +27,18 @@ describe("public verification disclosures", () => {
 });
 
 describe("independent hosting", () => {
-  it("uses the existing local brand icon and honest prelaunch links", () => {
+  it("uses the existing local brand icon and self-hosted prelaunch badges", () => {
     expect(read("./components/site/Chrome.tsx")).toContain('src="/favicon.png"');
     expect(read("./components/site/Chrome.tsx")).not.toContain(".asset.json");
     expect(read("./components/site/StoreBadges.tsx")).not.toContain(".asset.json");
     expect(read("./components/site/StoreBadges.tsx")).toContain("Coming soon");
-    expect(read("./components/site/StoreBadges.tsx")).toContain("Planned");
+    expect(read("./components/site/StoreBadges.tsx")).toContain("iPhone planned");
+    expect(read("./components/site/StoreBadges.tsx")).toContain('src="/badges/app-store.svg"');
+    expect(read("./components/site/StoreBadges.tsx")).toContain('src="/badges/google-play.svg"');
+    expect(read("../public/badges/app-store.svg")).toContain("<svg");
+    expect(read("../public/badges/google-play.svg")).toContain("<svg");
+    expect(read("./components/site/StoreBadges.tsx")).not.toContain("href=");
+    expect(read("./components/site/StoreBadges.tsx")).toContain("not yet available to download");
   });
   it("keeps the public waitlist independent of browser authentication", () => {
     expect(read("./start.ts")).not.toContain("attachSupabaseAuth");
