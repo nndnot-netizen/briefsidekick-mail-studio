@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 
-export function Logo() {
+export function Logo({ footer = false }: { footer?: boolean }) {
+  const size = footer ? 32 : 28;
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="Briefsight home">
-      <img src="/favicon.png" alt="" width={24} height={24} className="h-6 w-6 rounded-sm" />
+      <img src="/brand/briefsight-logo-v2.png" alt="" width={size} height={size} className="shrink-0 rounded-sm object-contain" />
       <span className="text-[15px] font-semibold tracking-tight">Briefsight</span>
     </Link>
   );
@@ -43,7 +44,7 @@ export function Footer() {
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
-          <Logo />
+          <Logo footer />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             A mobile email assistant for Gmail. Local briefings, search, conversations and editable drafts.
           </p>

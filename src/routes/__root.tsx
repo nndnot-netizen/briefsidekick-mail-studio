@@ -71,9 +71,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Use the verified Briefsight logo as a shared social-preview fallback.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -84,6 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Briefsight is an intelligent email app: briefings, a clean inbox, messenger-style conversations and assisted writing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:site_name", content: "Briefsight" },
+      { property: "og:image", content: "https://briefsight.app/brand/briefsight-logo-v2.png" },
+      { property: "og:image:width", content: "240" },
+      { property: "og:image:height", content: "240" },
+      { property: "og:image:alt", content: "Briefsight blue B logo with email and chat symbols" },
+      { name: "twitter:image", content: "https://briefsight.app/brand/briefsight-logo-v2.png" },
+      { name: "twitter:image:alt", content: "Briefsight logo" },
 
     ],
     links: [
@@ -93,7 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/png", sizes: "240x240", href: "/brand/briefsight-logo-v2.png" },
+      { rel: "apple-touch-icon", sizes: "240x240", href: "/brand/briefsight-logo-v2.png" },
     ],
   }),
   shellComponent: RootShell,

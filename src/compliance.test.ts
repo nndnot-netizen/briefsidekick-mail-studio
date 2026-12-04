@@ -29,7 +29,16 @@ describe("public verification disclosures", () => {
 describe("independent hosting", () => {
   it("uses a local brand icon without store badges or launch captions", () => {
     const home = read("./routes/index.tsx");
-    expect(read("./components/site/Chrome.tsx")).toContain('src="/favicon.png"');
+    expect(read("./components/site/Chrome.tsx")).toContain('src="/brand/briefsight-logo-v2.png"');
+    expect(read("./components/site/Chrome.tsx")).toContain("<Logo footer />");
+    const logo = readFileSync(new URL("../public/brand/briefsight-logo-v2.png", import.meta.url));
+    expect(logo.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(logo.readUInt32BE(16)).toBe(240);
+    expect(logo.readUInt32BE(20)).toBe(240);
+    expect(readFileSync(new URL("../public/favicon.png", import.meta.url)).equals(logo)).toBe(true);
+    const root = read("./routes/__root.tsx");
+    for (const marker of ['rel: "icon"', 'rel: "apple-touch-icon"', 'property: "og:image"', 'name: "twitter:image"']) expect(root).toContain(marker);
+    expect(root).toContain("https://briefsight.app/brand/briefsight-logo-v2.png");
     expect(read("./components/site/Chrome.tsx")).not.toContain(".asset.json");
     expect(home).not.toContain("StoreBadges");
     expect(home).not.toContain("Coming soon");

@@ -10,7 +10,7 @@ assert.equal(typeof config.main, "string", "Missing Worker entry");
 assert.ok(existsSync(resolve(dirname(configPath), config.main)), "Missing Worker bundle");
 assert.equal(typeof config.assets?.directory, "string", "Missing static asset binding");
 const assets = resolve(dirname(configPath), config.assets.directory);
-for (const name of ["favicon.png", "robots.txt", "sitemap.xml"]) {
+for (const name of ["favicon.png", "brand/briefsight-logo-v2.png", "robots.txt", "sitemap.xml"]) {
   assert.ok(existsSync(resolve(assets, name)), `Missing asset: ${name}`);
 }
 function walk(dir) {

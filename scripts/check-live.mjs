@@ -4,7 +4,7 @@ if (origin.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(origin.
   throw new Error("Use HTTPS for public verification.");
 }
 const routes = {
-  "/": ["Briefsight", "/privacy", "/google-data-use", "/terms"],
+  "/": ["Briefsight", "/privacy", "/google-data-use", "/terms", "/brand/briefsight-logo-v2.png"],
   "/privacy": ["Privacy Policy", "Limited Use requirements", "SQLCipher", "gmail.modify"],
   "/google-data-use": ["Google Data Use", "gmail.readonly", "gmail.modify", "UNREAD"],
   "/terms": ["Terms of Service"],
@@ -17,6 +17,7 @@ const routes = {
   "/robots.txt": ["Sitemap:"],
   "/sitemap.xml": ["https://briefsight.app/privacy"],
   "/favicon.png": [],
+  "/brand/briefsight-logo-v2.png": [],
 };
 let failures = 0;
 for (const [path, markers] of Object.entries(routes)) {
