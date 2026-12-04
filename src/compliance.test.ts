@@ -27,18 +27,26 @@ describe("public verification disclosures", () => {
 });
 
 describe("independent hosting", () => {
-  it("uses the existing local brand icon and self-hosted prelaunch badges", () => {
+  it("uses a local brand icon without store badges or launch captions", () => {
+    const home = read("./routes/index.tsx");
     expect(read("./components/site/Chrome.tsx")).toContain('src="/favicon.png"');
     expect(read("./components/site/Chrome.tsx")).not.toContain(".asset.json");
-    expect(read("./components/site/StoreBadges.tsx")).not.toContain(".asset.json");
-    expect(read("./components/site/StoreBadges.tsx")).toContain("Coming soon");
-    expect(read("./components/site/StoreBadges.tsx")).toContain("iPhone planned");
-    expect(read("./components/site/StoreBadges.tsx")).toContain('src="/badges/app-store.svg"');
-    expect(read("./components/site/StoreBadges.tsx")).toContain('src="/badges/google-play.svg"');
-    expect(read("../public/badges/app-store.svg")).toContain("<svg");
-    expect(read("../public/badges/google-play.svg")).toContain("<svg");
-    expect(read("./components/site/StoreBadges.tsx")).not.toContain("href=");
-    expect(read("./components/site/StoreBadges.tsx")).toContain("not yet available to download");
+    expect(home).not.toContain("StoreBadges");
+    expect(home).not.toContain("Coming soon");
+    expect(home).not.toContain("/badges/");
+  });
+  it("discloses the planned restricted scope without claiming it has shipped", () => {
+    for (const route of ["privacy", "google-data-use"]) {
+      const source = read(`./routes/${route}.tsx`);
+      expect(source).toContain("https://www.googleapis.com/auth/gmail.modify");
+      expect(source).toContain("UNREAD");
+      expect(source).toContain("read-only");
+    }
+    expect(read("./routes/google-data-use.tsx")).toContain("not yet implemented");
+    expect(read("./routes/ai-transparency.tsx")).toContain("not a production email-generation engine");
+    expect(read("./routes/index.tsx")).toContain("All and Unread filters");
+    expect(read("./routes/index.tsx")).not.toContain("what you're waiting on");
+    expect(read("./routes/security.tsx")).toContain("rather than a second database encryption layer");
   });
   it("keeps the public waitlist independent of browser authentication", () => {
     expect(read("./start.ts")).not.toContain("attachSupabaseAuth");

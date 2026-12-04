@@ -45,7 +45,7 @@ export function Footer() {
         <div className="max-w-xs">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            An intelligent email app. Briefings, a calm inbox, messenger-style conversations and help with writing.
+            A mobile email assistant for Gmail. Local briefings, search, conversations and editable drafts.
           </p>
         </div>
         {cols.map((c) => (

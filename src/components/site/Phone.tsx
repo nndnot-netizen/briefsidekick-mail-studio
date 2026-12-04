@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function Phone({ children, title, className = "" }: { children: ReactNode; title: string; className?: string }) {
   return (
-    <div className={`relative w-[270px] shrink-0 text-left rounded-[44px] bg-navy p-[9px] shadow-[var(--shadow-phone)] ${className}`}>
+    <div aria-label={`${title} illustrative preview with fictional email`} className={`relative w-[270px] shrink-0 text-left rounded-[44px] bg-navy p-[9px] shadow-[var(--shadow-phone)] ${className}`}>
       <div className="relative h-[560px] overflow-hidden rounded-[36px] bg-card">
         <div className="absolute left-1/2 top-2.5 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-navy" />
         <div className="px-5 pt-12">
@@ -77,15 +77,15 @@ export function InboxScreen() {
     <div>
       <div className="mb-3 rounded-xl bg-secondary px-3 py-2 text-muted-foreground">Search mail</div>
       <div className="mb-2 flex gap-1.5 text-[10px]">
-        {["All", "Action needed", "Waiting"].map((c, i) => (
+        {["All", "Unread"].map((c, i) => (
           <span key={c} className={`rounded-full px-2.5 py-1 ${i === 1 ? "bg-navy text-navy-foreground" : "bg-secondary"}`}>{c}</span>
         ))}
       </div>
-      {rows.map(([n, s, p, t], i) => (
+      {rows.map(([n, s, , t], i) => (
         <div key={n} className="border-b border-border py-2.5">
           <div className="flex justify-between"><span className={i < 2 ? "font-semibold" : "font-medium"}>{n}</span><span className="text-muted-foreground">{t}</span></div>
           <div>{s}</div>
-          <div className="truncate text-muted-foreground">{p}</div>
+          
         </div>
       ))}
     </div>
@@ -115,7 +115,7 @@ export function WriteScreen() {
   return (
     <div className="space-y-3">
       <div className="flex gap-1 rounded-xl bg-secondary p-1 text-center text-[11px]">
-        {["Describe", "Reply", "Summarize"].map((t, i) => (
+        {["Describe", "Reply", "Summarise"].map((t, i) => (
           <span key={t} className={`flex-1 rounded-lg py-1.5 ${i === 0 ? "bg-card font-medium shadow-xs" : "text-muted-foreground"}`}>{t}</span>
         ))}
       </div>
@@ -128,7 +128,7 @@ export function WriteScreen() {
         <span className="flex-1 rounded-full border border-border py-2 text-center">Edit</span>
         <span className="flex-1 rounded-full bg-navy py-2 text-center text-navy-foreground">Use draft</span>
       </div>
-      <p className="text-[10px] text-muted-foreground">Nothing is sent without your review.</p>
+      <p className="text-[10px] text-muted-foreground">Local draft · edit before use.</p>
     </div>
   );
 }

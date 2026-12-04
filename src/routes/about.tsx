@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
   component: () => (
     <DocPage final eyebrow="Company" title="About Briefsight" intro={d}>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">What we do</h2>
-      <p>Briefsight is an independent mobile email assistant. Generate surfaces important messages and actions; Inbox lets you browse and search mail; Chat groups correspondence into conversations; Write helps create editable drafts. It is not a hosted email provider or a webmail client.</p>
+      <p>Briefsight is an independent mobile email assistant. Generate surfaces important messages and actions; Inbox lets you browse and search mail; Chat groups correspondence into conversations; Write helps create editable drafts and extract key sentences from a selected message. The planned mark-as-read feature will synchronize the opened message's read status with Gmail after user authorization. It is not a hosted email provider or a webmail client.</p>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Availability</h2>
       <p>Gmail on Android is our first integration. iOS, Outlook and iCloud are planned and not yet offered as completed integrations. The app is in development. The website is a public product information and waitlist site.</p>
       <h2 className="pt-4 text-xl font-semibold tracking-tight">Get in touch</h2>

@@ -5,8 +5,8 @@ if (origin.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(origin.
 }
 const routes = {
   "/": ["Briefsight", "/privacy", "/google-data-use", "/terms"],
-  "/privacy": ["Privacy Policy", "Limited Use requirements", "SQLCipher"],
-  "/google-data-use": ["Google Data Use", "gmail.readonly"],
+  "/privacy": ["Privacy Policy", "Limited Use requirements", "SQLCipher", "gmail.modify"],
+  "/google-data-use": ["Google Data Use", "gmail.readonly", "gmail.modify", "UNREAD"],
   "/terms": ["Terms of Service"],
   "/about": ["About Briefsight"],
   "/ai-transparency": ["AI Transparency"],
@@ -31,6 +31,7 @@ for (const [path, markers] of Object.entries(routes)) {
       const body = await response.text();
       if (!markers.every(marker => body.includes(marker))) throw new Error("Missing expected page content");
       if (/full text of this page is being finalised|\/__l5e\/assets-v1\//i.test(body)) throw new Error("Placeholder or missing hosting dependency");
+      if (path === "/" && /\/badges\/(app-store|google-play)\.svg/.test(body)) throw new Error("Store badges still visible");
       if (!path.includes(".") && !response.headers.get("content-type")?.includes("text/html")) throw new Error("Expected HTML");
     }
     console.log("PASS", path);
